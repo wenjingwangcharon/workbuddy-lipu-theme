@@ -314,19 +314,7 @@ a:hover, button[class*="link"]:hover {
   background-size: 200% 100% !important;
 }
 
-/* ===== Hide Welcome Header Cat Logo ===== */
-.claw-welcome-header__hero {
-  display: none !important;
-}
-.claw-welcome-header__hero-stage {
-  display: none !important;
-}
-.claw-welcome-header__logo {
-  display: none !important;
-}
-.claw-welcome-header__hero-activity {
-  display: none !important;
-}
-.claw-welcome-header__logo img {
+/* ===== Hide Home Input Robot Cat ===== */
+.wb-home-composer__input-slot [class*="topRightSlotStandalone"] video {
   display: none !important;
 }
