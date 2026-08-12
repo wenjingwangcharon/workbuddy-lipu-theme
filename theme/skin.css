@@ -315,6 +315,13 @@ a:hover, button[class*="link"]:hover {
 }
 
 /* ===== Hide Home Input Robot Cat ===== */
+.wb-home-composer__input-slot [class*="topRightSlotStandalone"] {
+  display: none !important;
+}
 .wb-home-composer__input-slot [class*="topRightSlotStandalone"] video {
   display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
 }

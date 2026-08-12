@@ -61,13 +61,19 @@ function enumerate(header) {
   return entries;
 }
 
+function escapeRegex(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function patchHtml(html) {
+  html = html.replace(/[ \t]*<link [^>]*href="\.\/assets\/[^"]*-(?:skin|audio)\.css"[^>]*>\n?/g, "");
+  html = html.replace(/[ \t]*<script [^>]*src="\.\/assets\/[^"]*-(?:skin|audio)\.js"[^>]*><\/script>\n?/g, "");
   const tags = [];
   const skinMarker = path.basename(skin);
-  if (!html.includes(skinMarker)) tags.push(`  <link rel="stylesheet" href="./assets/${skinMarker}">`);
+  if (!new RegExp(`["'/]${escapeRegex(skinMarker)}`).test(html)) tags.push(`  <link rel="stylesheet" href="./assets/${skinMarker}">`);
   for (const script of scripts) {
     const marker = path.basename(script);
-    if (!html.includes(marker)) tags.push(`  <script defer src="./assets/${marker}"></script>`);
+    if (!new RegExp(`["'/]${escapeRegex(marker)}`).test(html)) tags.push(`  <script defer src="./assets/${marker}"></script>`);
   }
   if (tags.length === 0) return html;
   if (!html.includes("</head>")) throw new Error("renderer/index.html 中未找到 </head>");
@@ -139,6 +145,20 @@ if (!htmlEntry) throw new Error("未找到 renderer/index.html，当前版本结
 const htmlPath = path.join(work, htmlEntry.rel);
 fs.writeFileSync(htmlPath, patchHtml(fs.readFileSync(htmlPath, "utf8")));
 
+const assetsDirRel = path.join(path.dirname(htmlEntry.rel), "assets");
+const currentSkinName = path.basename(skin);
+for (let i = entries.length - 1; i >= 0; i -= 1) {
+  const entry = entries[i];
+  if (entry.type !== "file") continue;
+  if (path.dirname(entry.rel) !== assetsDirRel) continue;
+  const basename = path.basename(entry.rel);
+  if (basename === currentSkinName) continue;
+  if (!basename.endsWith("skin.css") && !basename.endsWith("skin.js") && !basename.endsWith("audio.js") && !basename.endsWith(".wav")) continue;
+  const filePath = path.join(work, entry.rel);
+  if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+  entries.splice(i, 1);
+}
+
 const injectedAssets = [skin, ...scripts, ...extraAssets];
 const injectedAssetRels = [];
 for (const injectedAsset of injectedAssets) {
@@ -182,7 +202,7 @@ for (const assetRel of injectedAssetRels) {
   if (!listed.includes(normalizedAssetRel)) throw new Error(`校验失败：补丁包中缺少 ${path.basename(assetRel)}`);
 }
 const patchedHtml = asar.extractFile(output, htmlEntry.rel).toString("utf8");
-if (!patchedHtml.includes(skinMarker)) throw new Error("校验失败：HTML 未注入皮肤链接");
+if (!patchedHtml.includes(path.basename(skin))) throw new Error("校验失败：HTML 未注入皮肤链接");
 for (const script of scripts) {
   if (!patchedHtml.includes(path.basename(script))) throw new Error(`校验失败：HTML 未注入脚本 ${path.basename(script)}`);
 }
