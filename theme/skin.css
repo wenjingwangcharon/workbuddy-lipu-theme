@@ -1,0 +1,332 @@
+/* ===== LiPU FRIENDS Skin ===== */
+
+:root,
+body.light {
+  --lipu-cream: #FFF6CE;
+  --lipu-yellow: #FCE89A;
+  --lipu-mint: #D4ECB0;
+  --lipu-pink: #F4A8B5;
+  --lipu-blue: #A8C8E0;
+  --lipu-text: #3D2C30;
+  --lipu-warm-white: #FFFCF0;
+  --lipu-text-secondary: #5A4548;
+  --lipu-text-tertiary: #8A7075;
+  --vscode-editor-background: var(--lipu-cream) !important;
+  --vscode-sideBar-background: var(--lipu-mint) !important;
+  --vscode-editor-foreground: var(--lipu-text) !important;
+  --vscode-foreground: var(--lipu-text) !important;
+  --vscode-panel-background: var(--lipu-cream) !important;
+  --vscode-input-background: #FFFFFF !important;
+  --vscode-input-border: var(--lipu-blue) !important;
+  --vscode-focusBorder: var(--lipu-pink) !important;
+  --vscode-button-background: var(--lipu-pink) !important;
+  --vscode-button-foreground: #FFFFFF !important;
+  --vscode-button-hoverBackground: var(--lipu-blue) !important;
+  --vscode-list-activeSelectionBackground: var(--lipu-yellow) !important;
+  --vscode-list-activeSelectionForeground: var(--lipu-text) !important;
+  --vscode-list-hoverBackground: var(--lipu-cream) !important;
+  --vscode-dropdown-background: #FFFFFF !important;
+  --wb-bg-primary: var(--lipu-cream) !important;
+  --wb-bg-secondary: #FFFDF5 !important;
+  --wb-bg-tertiary: var(--lipu-mint) !important;
+  --wb-bg-hover: var(--lipu-yellow) !important;
+  --wb-bg-active: var(--lipu-mint) !important;
+  --wb-sidebar-bg: var(--lipu-mint) !important;
+  --wb-bg-card-strong: #FFFFFF !important;
+  --wb-bg-pill-hover: var(--lipu-yellow) !important;
+  --wb-bg-pill-active: var(--lipu-pink) !important;
+  --wb-bg-pill-active-hover: #E898A5 !important;
+  --wb-control-selected-bg: var(--lipu-pink) !important;
+  --wb-control-selected-bg-hover: #E898A5 !important;
+  --wb-button-primary-bg: var(--lipu-pink) !important;
+  --wb-button-primary-bg-hover: var(--lipu-blue) !important;
+  --wb-button-primary-bg-active: #98B8D0 !important;
+  --wb-quick-action-arrow-bg: #FFFDF5 !important;
+  --wb-quick-action-selected-bg: var(--lipu-pink) !important;
+  --wb-quick-action-selected-fg: #FFFFFF !important;
+  --wb-quick-action-item-bg-hover: var(--lipu-yellow) !important;
+  --wb-quick-action-item-border-hover: var(--lipu-blue) !important;
+  --wb-quick-action-sub-item-bg: #FFFDF5 !important;
+  --wb-quick-action-sub-item-hover-bg: var(--lipu-mint) !important;
+  --wb-home-bg-primary: var(--lipu-cream) !important;
+  --wb-home-bg-secondary: #FFFDF5 !important;
+  --wb-home-composer-card-bg: #FFFFFF !important;
+  --wb-home-composer-sub-card-bg: #FFFDF5 !important;
+  --wb-home-composer-chip-bg-hover: var(--lipu-yellow) !important;
+  --wb-home-composer-arrow-fg: var(--lipu-text-secondary) !important;
+  --wb-home-input-slot-bg: #FFFFFF !important;
+  --wb-bg-input-slot-gradient: var(--lipu-mint) !important;
+  --wb-quick-actions-fade-bg: #FFFDF5 !important;
+  --wb-text-primary: var(--lipu-text) !important;
+  --wb-text-strong: #2A1F22 !important;
+  --wb-text-medium: var(--lipu-text-secondary) !important;
+  --wb-text-secondary: var(--lipu-text-secondary) !important;
+  --wb-text-tertiary: var(--lipu-text-tertiary) !important;
+  --wb-color-text-primary: var(--lipu-text) !important;
+  --wb-color-text-secondary: var(--lipu-text-secondary) !important;
+  --wb-color-text-tertiary: var(--lipu-text-tertiary) !important;
+  --wb-icon-primary: var(--lipu-text-secondary) !important;
+  --wb-icon-secondary: #7A6065 !important;
+  --wb-icon-muted: #A09095 !important;
+  --wb-border-default: var(--lipu-blue) !important;
+  --wb-border-subtle: #C8D8E0 !important;
+  --wb-border-focus: var(--lipu-pink) !important;
+  --wb-accent: var(--lipu-pink) !important;
+}
+
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  color: var(--lipu-text) !important;
+}
+
+/* ===== Sidebar ===== */
+.conversation-list-topbar,
+.claw-agent-chat-topbar,
+.workbuddy-topbar,
+.teams-top-bar {
+  background: var(--lipu-yellow) !important;
+  border-bottom: 1px solid #E8C88A !important;
+}
+
+.conversation-list-tab-row.active,
+.conversation-list-tab-row:hover {
+  background: linear-gradient(135deg, var(--lipu-cream), var(--lipu-mint)) !important;
+}
+
+/* ===== Sidebar Avatar Bar ===== */
+.conversation-list-logo-row {
+  min-height: 52px !important;
+  padding: 5px 8px !important;
+  border: 1.5px solid #C88088 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #FFE4EA, var(--lipu-pink)) !important;
+}
+.conversation-list-logo-row::before {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 0;
+  border-radius: 0;
+  background: url("./lipu-angry.png") center/contain no-repeat;
+  box-shadow: none;
+}
+.conversation-list-logo .logo-workbuddy-icon {
+  display: none !important;
+}
+.conversation-list-logo .logo-workbuddy-title {
+  color: var(--lipu-text) !important;
+  font-weight: 500 !important;
+}
+
+/* ===== Sidebar Bottom User Menu ===== */
+.user-menu-trigger--workbuddy {
+  position: relative !important;
+}
+.user-menu-trigger-avatar-img {
+  display: none !important;
+}
+.user-menu-trigger-avatar {
+  width: 32px !important;
+  height: 32px !important;
+}
+.user-menu-trigger--workbuddy::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 32px;
+  background: url("./transparent_pointing.png") center/contain no-repeat;
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* ===== Chat Topbar Layout ===== */
+.claw-workspace-title {
+  display: none !important;
+}
+
+.claw-agent-chat-topbar__actions > button:first-child {
+  display: none !important;
+}
+
+/* ===== Sidebar Topbar: icons left + five characters ===== */
+.conversation-list-topbar {
+  justify-content: flex-start !important;
+  padding-left: 0 !important;
+  gap: 0 !important;
+}
+
+.conversation-list-topbar::after {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  width: 130px;
+  height: 48px;
+  margin-left: auto;
+  align-self: flex-start;
+  background:
+    url("./lipu-char-1.png") left center / auto 44px no-repeat,
+    url("./lipu-char-2.png") 28px center / auto 44px no-repeat,
+    url("./lipu-char-3.png") 60px center / auto 44px no-repeat,
+    url("./lipu-char-4.png") 86px center / auto 44px no-repeat,
+    url("./lipu-char-5.png") right center / auto 44px no-repeat;
+  pointer-events: none;
+}
+
+/* ===== Chat Area ===== */
+.wb-home-composer__input-slot {
+  background: #FFFFFF !important;
+  border: 2px solid var(--lipu-blue) !important;
+  border-radius: 16px !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.wb-home-composer__input-slot:focus-within {
+  border-color: var(--lipu-pink) !important;
+  box-shadow: 0 0 0 3px rgba(244, 168, 181, 0.3) !important;
+}
+
+/* ===== Send Button ===== */
+button[class*="send"],
+button[class*="composer"] {
+  background: var(--lipu-pink) !important;
+  color: #FFFFFF !important;
+  border-radius: 12px !important;
+  border: none !important;
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+button[class*="send"]:hover,
+button[class*="composer"]:hover {
+  background: var(--lipu-blue) !important;
+}
+
+/* ===== Buttons / Links ===== */
+a, button[class*="link"] {
+  color: var(--lipu-blue) !important;
+}
+a:hover, button[class*="link"]:hover {
+  color: var(--lipu-pink) !important;
+}
+
+/* ===== Agent Cards ===== */
+.conversation-agent-card {
+  background: #FFFFFF !important;
+  border: 1px solid #D8E8C0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(61, 44, 48, 0.06) !important;
+}
+
+/* ===== Empty State ===== */
+.wb-home-header {
+  background: #D4ECB0 !important;
+  border-radius: 16px !important;
+  padding: 24px 20px !important;
+  margin: 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.wb-home-header__image {
+  display: none !important;
+}
+.wb-home-header__title {
+  color: #FFFFFF !important;
+}
+
+.teams-container [data-view-id]:not([data-view-id="sidebar"]),
+.teams-main-content,
+.main-content,
+.main-content--chat,
+.main-content--welcome,
+.welcome,
+.welcome-container,
+.welcome-only-wrapper,
+.wb-home-page,
+.wb-home-page__main-content,
+.wb-home-page__content,
+.wb-home-page__welcome,
+.claw-agent-chat-pane {
+  background-color: var(--lipu-cream) !important;
+}
+
+.wb-home-composer {
+  position: relative !important;
+}
+
+.wb-home-composer__input-slot {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+/* Input slot: lipu-group composite image */
+.wb-home-composer__input-slot::after {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: 8px;
+  width: 120px;
+  height: 110px;
+  background: url("./lipu-group.png") center/contain no-repeat;
+  z-index: 50;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.18));
+}
+
+/* Overflow visible protection chain */
+.wb-home-composer,
+.wb-home-page,
+.wb-home-page__main-content,
+.wb-home-page__content,
+.wb-home-composer__input-slot {
+  overflow: visible !important;
+}
+
+/* ===== Workspace Preparing: replace mascot with lipu-world ===== */
+.workspace-preparing {
+  background-color: var(--lipu-cream) !important;
+}
+.workspace-preparing__icon {
+  width: 200px !important;
+  height: 200px !important;
+  margin-bottom: 16px !important;
+}
+.workspace-preparing__icon img {
+  display: none !important;
+}
+.workspace-preparing__icon::after {
+  content: "";
+  display: block;
+  width: 200px;
+  height: 200px;
+  background: url("./lipu-world.png") center/contain no-repeat;
+  filter: drop-shadow(0 4px 8px rgba(61, 44, 48, 0.1));
+}
+.workspace-preparing__progress-bar {
+  background: linear-gradient(90deg, var(--lipu-pink) 0%, var(--lipu-blue) 50%, var(--lipu-pink) 100%) !important;
+  background-size: 200% 100% !important;
+}
+
+/* ===== Hide Welcome Header Cat Logo ===== */
+.claw-welcome-header__hero {
+  display: none !important;
+}
+.claw-welcome-header__hero-stage {
+  display: none !important;
+}
+.claw-welcome-header__logo {
+  display: none !important;
+}
+.claw-welcome-header__hero-activity {
+  display: none !important;
+}
+.claw-welcome-header__logo img {
+  display: none !important;
+}
