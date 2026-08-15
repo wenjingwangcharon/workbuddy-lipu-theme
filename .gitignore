@@ -2,3 +2,4 @@
 *.asar.unpacked
 *.bak
 .DS_Store
+.work/

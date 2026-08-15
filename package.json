@@ -2,7 +2,7 @@
   "name": "workbuddy-lipu-theme",
   "version": "1.0.0",
   "private": true,
-  "description": "Lipu Friends themed skin installer for WorkBuddy on macOS",
+  "description": "Lipu Friends themed skin installer for WorkBuddy (macOS & Windows)",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
